@@ -1,0 +1,7 @@
+[project]
+name = "mkdocs-django"
+version = "0.1.0"
+description = "A reusable Django application that will serve your documentation within a Django project."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
