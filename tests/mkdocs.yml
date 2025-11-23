@@ -1,0 +1,9 @@
+site_name: Test Documentation
+site_description: Test MkDocs site for Django integration
+
+nav:
+  - Home: index.md
+  - About: about.md
+
+theme:
+  name: readthedocs
