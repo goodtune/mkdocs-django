@@ -20,7 +20,7 @@ class Command(BaseCommand):
     
     def handle(self, *args, **options):
         """Handle the command."""
-        clean = options.get('clean', True)
+        clean = options.get('clean', False)
         
         self.stdout.write('Building MkDocs documentation...')
         

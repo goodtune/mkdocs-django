@@ -21,8 +21,10 @@ def finder():
     yield finder
     
     # Restore original setting
-    if original_config:
+    if original_config is not None:
         settings.MKDOCS_CONFIG_PATH = original_config
+    else:
+        delattr(settings, 'MKDOCS_CONFIG_PATH')
 
 
 @pytest.mark.django_db
