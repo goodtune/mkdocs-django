@@ -71,7 +71,7 @@ class DocumentationView(View):
             return HttpResponse(content, content_type=content_type)
 
         except OSError:
-            raise Http404("Error reading file")
+            raise Http404("Error reading file") from None
 
 
 # Convenience function for use in URLconf

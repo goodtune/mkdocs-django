@@ -17,7 +17,7 @@ class PrefixedFileSystemStorage(FileSystemStorage):
     """
 
     def __init__(self, location, prefix, *args, **kwargs):
-        super().__init__(location=location, *args, **kwargs)
+        super().__init__(*args, location=location, **kwargs)
         # Use _mkdocs_prefix to avoid Django's collectstatic detecting it
         self._mkdocs_prefix = prefix
 
@@ -96,7 +96,7 @@ class MkDocsFinder(BaseFinder):
         """
         self._ensure_built()
 
-        for root, dirs, files in os.walk(self.site_dir):
+        for root, _dirs, files in os.walk(self.site_dir):
             rel_dir = os.path.relpath(root, self.site_dir)
             if rel_dir == ".":
                 rel_dir = ""
