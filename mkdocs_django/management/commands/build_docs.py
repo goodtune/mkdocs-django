@@ -7,26 +7,24 @@ from mkdocs_django.builder import MkDocsBuilder
 
 class Command(BaseCommand):
     """Build MkDocs documentation."""
-    
-    help = 'Build MkDocs documentation'
-    
+
+    help = "Build MkDocs documentation"
+
     def add_arguments(self, parser):
         """Add command arguments."""
         parser.add_argument(
-            '--clean',
-            action='store_true',
-            help='Clean the site directory before building',
+            "--clean",
+            action="store_true",
+            help="Clean the site directory before building",
         )
-    
+
     def handle(self, *args, **options):
         """Handle the command."""
-        clean = options.get('clean', False)
-        
-        self.stdout.write('Building MkDocs documentation...')
-        
+        clean = options.get("clean", False)
+
+        self.stdout.write("Building MkDocs documentation...")
+
         builder = MkDocsBuilder()
         site_dir = builder.build(clean=clean)
-        
-        self.stdout.write(
-            self.style.SUCCESS(f'Successfully built documentation to: {site_dir}')
-        )
+
+        self.stdout.write(self.style.SUCCESS(f"Successfully built documentation to: {site_dir}"))

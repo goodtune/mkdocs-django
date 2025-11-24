@@ -11,10 +11,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 sys.path.insert(0, str(Path(__file__).parent))
 
 # Set Django settings module for tests
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'testproject.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "testproject.settings")
 
 
 def pytest_configure(config):
     """Configure pytest with Django settings."""
     import django
+
     django.setup()
