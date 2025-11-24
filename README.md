@@ -1,5 +1,10 @@
 # mkdocs-django
 
+[![Test](https://github.com/goodtune/mkdocs-django/actions/workflows/test.yml/badge.svg)](https://github.com/goodtune/mkdocs-django/actions/workflows/test.yml)
+[![PyPI version](https://badge.fury.io/py/mkdocs-django.svg)](https://badge.fury.io/py/mkdocs-django)
+[![Python Versions](https://img.shields.io/pypi/pyversions/mkdocs-django.svg)](https://pypi.org/project/mkdocs-django/)
+[![Django Versions](https://img.shields.io/badge/django-4.2%20%7C%205.0%20%7C%205.1%20%7C%205.2-blue.svg)](https://www.djangoproject.com/)
+
 A reusable Django application that integrates MkDocs documentation with Django's staticfiles framework, allowing you to serve your documentation as part of your Django project.
 
 ## Features
@@ -206,4 +211,23 @@ See LICENSE file for details.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing guidelines, and the pull request process.
+
+### Development
+
+```bash
+# Clone and setup
+git clone https://github.com/goodtune/mkdocs-django.git
+cd mkdocs-django
+pip install -e ".[dev]"
+
+# Run tests
+pytest tests/ -v
+
+# Run tests with coverage
+pytest tests/ --cov=mkdocs_django --cov-report=term-missing
+```
+
+### Continuous Integration
+
+This project uses GitHub Actions to test against multiple Python (3.11, 3.12, 3.13) and Django (4.2, 5.0, 5.1, 5.2) versions on every pull request.

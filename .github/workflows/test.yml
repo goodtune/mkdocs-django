@@ -1,0 +1,82 @@
+name: Test
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} / Django ${{ matrix.django-version }}
+    runs-on: ubuntu-latest
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+        django-version: ['4.2', '5.0', '5.1', '5.2']
+        exclude:
+          # Django 5.0+ requires Python 3.10+, which we already meet
+          # Django 5.1+ requires Python 3.10+
+          # All combinations are valid for our constraints
+          - python-version: '3.13'
+            django-version: '4.2'  # Django 4.2 doesn't officially support Python 3.13
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install "django~=${{ matrix.django-version }}.0"
+      
+      - name: Run tests
+        run: |
+          pytest tests/ -v --cov=mkdocs_django --cov-report=xml --cov-report=term
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        if: matrix.python-version == '3.12' && matrix.django-version == '5.2'
+        with:
+          file: ./coverage.xml
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install ruff black isort mypy
+      
+      - name: Run ruff
+        run: ruff check mkdocs_django/ tests/
+        continue-on-error: true
+      
+      - name: Run black
+        run: black --check mkdocs_django/ tests/
+        continue-on-error: true
+      
+      - name: Run isort
+        run: isort --check-only mkdocs_django/ tests/
+        continue-on-error: true
