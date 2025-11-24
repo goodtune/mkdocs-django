@@ -3,7 +3,7 @@
 [![Test](https://github.com/goodtune/mkdocs-django/actions/workflows/test.yml/badge.svg)](https://github.com/goodtune/mkdocs-django/actions/workflows/test.yml)
 [![PyPI version](https://badge.fury.io/py/mkdocs-django.svg)](https://badge.fury.io/py/mkdocs-django)
 [![Python Versions](https://img.shields.io/pypi/pyversions/mkdocs-django.svg)](https://pypi.org/project/mkdocs-django/)
-[![Django Versions](https://img.shields.io/badge/django-4.2%20%7C%205.0%20%7C%205.1%20%7C%205.2-blue.svg)](https://www.djangoproject.com/)
+[![Django Versions](https://img.shields.io/badge/django-4.2%20%7C%205.2-blue.svg)](https://www.djangoproject.com/)
 
 A reusable Django application that integrates MkDocs documentation with Django's staticfiles framework, allowing you to serve your documentation as part of your Django project.
 
@@ -215,19 +215,24 @@ Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for dev
 
 ### Development
 
+This project uses [uv](https://github.com/astral-sh/uv) for fast Python package management:
+
 ```bash
 # Clone and setup
 git clone https://github.com/goodtune/mkdocs-django.git
 cd mkdocs-django
-pip install -e ".[dev]"
+uv sync --all-extras
 
 # Run tests
-pytest tests/ -v
+uv run pytest tests/ -v
 
 # Run tests with coverage
-pytest tests/ --cov=mkdocs_django --cov-report=term-missing
+uv run pytest tests/ --cov=mkdocs_django --cov-report=term-missing
+
+# Run linting
+uv run ruff check mkdocs_django/ tests/
 ```
 
 ### Continuous Integration
 
-This project uses GitHub Actions to test against multiple Python (3.11, 3.12, 3.13) and Django (4.2, 5.0, 5.1, 5.2) versions on every pull request.
+This project uses GitHub Actions to test against multiple Python (3.11, 3.12, 3.13) and Django (4.2, 5.2) versions on every pull request.
