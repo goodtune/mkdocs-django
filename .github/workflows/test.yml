@@ -84,6 +84,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add -A
           git commit -m "style: auto-fix ruff issues"
+          git pull --rebase origin ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
           git push
       
       - name: Run ruff check (final)
